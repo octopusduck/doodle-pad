@@ -250,7 +250,7 @@ function setupControls() {
     button.type = 'button';
     button.className = 'color-button';
     button.dataset.color = color.value;
-    button.dataset.light = String(color.value === '#ffffff' || color.value === '#f3cc24');
+    button.dataset.light = String(['#ffffff', '#f3cc24', '#79c8f5', '#c5a3f5'].includes(color.value));
     button.setAttribute('aria-label', color.name);
     button.setAttribute('aria-pressed', 'false');
     button.style.setProperty('--swatch', color.value === 'rainbow' ? 'conic-gradient(#ed4264, #f3cc24, #2bbb70, #357af2, #9a57d7, #ed4264)' : color.value);

@@ -86,7 +86,7 @@ async function loadApp(saved, background) {
 test('drawing, undo, redo, and undoing a clear works end-to-end without a server', async () => {
   const { get, pointer, read } = await loadApp();
   assert.equal(get('brush-list').children.length, 7);
-  assert.equal(get('color-list').children.length, 11);
+  assert.equal(get('color-list').children.length, 14);
   assert(get('undo-btn').disabled);
   get('brush-list').children.find(c => c.dataset.brush === 'moon').click();
   assert.equal(get('brush-name').textContent, 'Moons');
@@ -252,4 +252,22 @@ test('a drawing too big to back up keeps its last restorable backup and warns', 
   pointer('pointerup', 20, 20);
   assert.equal(read().length, MAX_STORED_STROKES, 'the over-limit drawing was not written');
   assert.match(get('toast').textContent, /too big to back up/);
+});
+
+
+test('new brown, sky blue and lavender swatches draw and restore correctly', async () => {
+  const { get, pointer, read } = await loadApp();
+  const colors = ['#8b5a3c', '#79c8f5', '#c5a3f5'];
+  for (const color of colors) {
+    const swatch = get('color-list').children.find(c => c.dataset.color === color);
+    assert(swatch, 'swatch is available');
+    swatch.click();
+    pointer('pointerdown', 20, 20);
+    pointer('pointerup', 100, 100);
+  }
+  const saved = read();
+  assert.deepEqual(saved.map(stroke => stroke.color), colors);
+  const restored = await loadApp(saved);
+  restored.get('undo-btn').click();
+  assert.deepEqual(restored.read().map(stroke => stroke.color), colors.slice(0, 2));
 });
