@@ -12,7 +12,7 @@ export const BRUSHES = [
 ];
 
 export const COLORS = [
-  { name: 'Black', value: '#29213d' },
+  { name: 'Black', value: '#000000' },
   { name: 'Red', value: '#ed4264' },
   { name: 'Orange', value: '#fa8b34' },
   { name: 'Brown', value: '#8b5a3c' },
@@ -29,7 +29,7 @@ export const COLORS = [
 ];
 
 // Keep the original seeded mix palette stable so saved strokes do not change color.
-const COLOR_MIX = COLORS.filter(c => !['#29213d', '#ffffff', 'rainbow', '#8b5a3c', '#79c8f5', '#c5a3f5'].includes(c.value)).map(c => c.value);
+const COLOR_MIX = COLORS.filter(c => !['#000000', '#ffffff', 'rainbow', '#8b5a3c', '#79c8f5', '#c5a3f5'].includes(c.value)).map(c => c.value);
 const TAU = Math.PI * 2;
 
 function pseudoRandom(seed) {
