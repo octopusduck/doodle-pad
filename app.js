@@ -464,6 +464,11 @@ async function sharePng() {
 }
 
 function init() {
+  // Block accidental native selection and long-press menus, but keep image saving available.
+  document.addEventListener('contextmenu', event => {
+    if (event.target !== savePreview) event.preventDefault();
+  });
+  document.addEventListener('selectstart', event => event.preventDefault());
   restoreDrawing();
   setupControls();
   resizeCanvases();
