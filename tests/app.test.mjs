@@ -271,3 +271,18 @@ test('new brown, sky blue and lavender swatches draw and restore correctly', asy
   restored.get('undo-btn').click();
   assert.deepEqual(restored.read().map(stroke => stroke.color), colors.slice(0, 2));
 });
+
+
+test('black swatch matches the black canvas without recoloring legacy strokes', async () => {
+  const oldStroke = { brush: 'pen', color: '#29213d', size: 10, seed: 1, points: [{ x: .1, y: .1 }] };
+  const { get, pointer, read } = await loadApp([oldStroke]);
+  const black = get('color-list').children.find(c => c.attributes['aria-label'] === 'Black');
+  assert.equal(black.dataset.color, '#000000');
+  black.click();
+  get('canvas-black').click();
+  pointer('pointerdown', 20, 20);
+  pointer('pointerup', 100, 100);
+  assert.equal(read()[0].color, '#29213d');
+  assert.equal(read()[1].color, get('drawing-surface').style.backgroundColor);
+  assert.equal(read()[1].color, '#000000');
+});
