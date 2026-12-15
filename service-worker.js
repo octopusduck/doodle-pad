@@ -1,5 +1,5 @@
 /* Offline-first app shell. No analytics, push notifications, background sync, or remote APIs. */
-const CACHE_NAME = 'doodle-pad-v4';
+const CACHE_NAME = 'doodle-pad-v5';
 const SHELL_FILES = [
   './',
   './index.html',
