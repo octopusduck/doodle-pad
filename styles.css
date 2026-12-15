@@ -33,14 +33,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid #a08ef5; outline-
 .app-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; padding: max(7px, env(safe-area-inset-top)) 16px 7px; min-height: 42px; background: var(--panel); border-bottom: 1px solid var(--border); }
 .app-title { font-weight: 850; font-size: 17px; letter-spacing: -.45px; }
 .title-mark { display: inline-block; width: 24px; height: 26px; vertical-align: -7px; }
-.app-tagline { color: #9287a8; font-size: 12px; font-weight: 650; }
+.app-tagline { color: #9287a8; font-size: 12px; font-weight: 650; background: transparent; border: 0; padding: 4px 0; touch-action: none; }
 #drawing-surface { position: relative; flex: 1 1 auto; min-height: 80px; overflow: hidden; background: #fff; }
 #drawing-surface canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; }
 #active-canvas { touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
 #art-canvas { pointer-events: none; }
 .empty-hint { position: absolute; pointer-events: none; top: 45%; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-size: clamp(19px, 5vw, 28px); font-weight: 700; color: #e8dff2; user-select: none; }
 .tool-panel { position: relative; z-index: 1; flex: 0 0 auto; background: var(--panel); border-top: 1px solid var(--border); padding: 6px max(4px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)); box-shadow: 0 -3px 15px #2b0d4010; }
-.toolbar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; max-width: 520px; margin: auto; }
+.toolbar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; max-width: 520px; margin: auto; }
 .icon-button { display: grid; place-items: center; height: 44px; min-width: 0; padding: 7px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: #4e4166; font-size: 26px; line-height: 1; }
 .icon-button svg { width: 25px; height: 25px; fill: currentColor; }
 .icon-button[aria-expanded="true"], .icon-button[data-active="true"] { background: #eee6ff; border-color: #c9b4f5; color: var(--violet); }
@@ -73,7 +73,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #a08ef5; outline-
 .action-button { display: flex; align-items: center; justify-content: center; gap: 5px; height: 44px; min-width: 0; border-radius: 12px; border: 1px solid #e9e1f1; background: #fff; color: #4e4166; font-size: 12px; font-weight: 800; }
 .action-button span { font-size: 21px; line-height: 1; }
 .danger-button { color: #b84661; }
-.save-button { color: white; background: var(--violet); border-color: var(--violet); }
 .modal { position: fixed; z-index: 10; inset: 0; display: flex; justify-content: center; align-items: center; padding: 18px; padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: calc(18px + env(safe-area-inset-bottom)); background: #241535ad; }
 .modal-card { width: min(100%, 430px); border-radius: 21px; padding: 22px; background: white; box-shadow: 0 22px 65px #23172b33; }
 .modal-card h2 { margin: 0 0 7px; font-size: 21px; }
@@ -98,7 +97,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #a08ef5; outline-
 [data-theme="dark"] .brush-button[aria-pressed="true"],
 [data-theme="dark"] .action-button[aria-pressed="true"] { background: #443953; border-color: #9c7bda; color: #decdff; }
 [data-theme="dark"] .danger-button { color: #ffa0b5; }
-[data-theme="dark"] .save-button { background: #7953bd; border-color: #7953bd; color: #fff; }
 [data-theme="dark"] .color-button,
 [data-theme="dark"] .color-indicator { border-color: #34363b; }
 [data-theme="dark"] .empty-hint { color: #696570; }

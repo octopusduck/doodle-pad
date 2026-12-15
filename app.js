@@ -286,9 +286,45 @@ function setupControls() {
     selectBrush('pen');
     closeModal(clearModal);
   });
-  $('save-btn').addEventListener('click', openSaveDialog);
+  const saveTrigger = $('save-trigger');
+  let holdTimer = null;
+  let holdPointer = null;
+  let holdX = 0;
+  let holdY = 0;
+  const cancelHold = () => {
+    clearTimeout(holdTimer);
+    holdTimer = null;
+    holdPointer = null;
+  };
+  saveTrigger.addEventListener('pointerdown', event => {
+    if (holdPointer !== null || event.button !== 0 || currentStroke || !clearModal.hidden || !saveModal.hidden) return;
+    holdPointer = event.pointerId;
+    holdX = event.clientX;
+    holdY = event.clientY;
+    try { saveTrigger.setPointerCapture(event.pointerId); } catch (_) { /* unsupported */ }
+    holdTimer = setTimeout(() => {
+      cancelHold();
+      if (!currentStroke && clearModal.hidden && saveModal.hidden) openSaveDialog();
+    }, 1500);
+  });
+  saveTrigger.addEventListener('pointermove', event => {
+    if (event.pointerId === holdPointer && Math.hypot(event.clientX - holdX, event.clientY - holdY) > 12) cancelHold();
+  });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    saveTrigger.addEventListener(name, event => {
+      if (event.pointerId === holdPointer) cancelHold();
+    });
+  }
+  window.addEventListener('blur', cancelHold);
+  document.addEventListener('visibilitychange', cancelHold);
+  // Keyboard and assistive technology activation remains available.
+  saveTrigger.addEventListener('click', event => {
+    if (event.detail === 0 && !currentStroke && clearModal.hidden && saveModal.hidden) openSaveDialog();
+  });
+  saveModal.addEventListener('click', event => {
+    if (event.target === saveModal) closeSaveDialog();
+  });
   $('close-save').addEventListener('click', closeSaveDialog);
-  $('download-save').addEventListener('click', downloadPng);
   $('share-save').addEventListener('click', sharePng);
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -442,24 +478,13 @@ function closeSaveDialog() {
   previewBlob = null;
 }
 
-function downloadPng() {
-  if (!previewUrl) return;
-  const anchor = document.createElement('a');
-  anchor.href = previewUrl;
-  const date = new Date().toISOString().slice(0, 10);
-  anchor.download = `doodle-${date}.png`;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-}
-
 async function sharePng() {
   if (!previewBlob || !navigator.share) return;
   try {
     const file = new File([previewBlob], 'doodle-pad.png', { type: 'image/png' });
     await navigator.share({ files: [file], title: 'Doodle Pad drawing' });
   } catch (error) {
-    if (error?.name !== 'AbortError') showToast('Could not open Share. You can download or long-press the picture.');
+    if (error?.name !== 'AbortError') showToast('Could not open Share. You can long-press the picture.');
   }
 }
 

@@ -13,7 +13,7 @@ A small drawing app for iPhone, Android, and desktop browsers. **No ads, analyti
 - **Color mix:** A line that switches between bright colors
 - **Eraser:** Removes marks along your finger or mouse path, revealing the canvas color
 
-The compact bottom toolbar has icons for **Brushes**, **Size**, **Color**, **Eraser**, **Canvas color**, **Undo**, **Redo**, and **Save**. Tap an icon to open its options above the toolbar without resizing the drawing. Only one options panel opens at a time; choose a brush or color, tap the icon again, start drawing, tap outside the toolbar, or press Escape to collapse it. Size stays open while adjusting the slider.
+The compact bottom toolbar has icons for **Brushes**, **Size**, **Color**, **Eraser**, **Canvas color**, **Undo**, and **Redo**. Tap an icon to open its options above the toolbar without resizing the drawing. Only one options panel opens at a time; choose a brush or color, tap the icon again, start drawing, tap outside the toolbar, or press Escape to collapse it. Size stays open while adjusting the slider.
 
 Under **Eraser**, choose **Erase with finger** for normal erasing, or **Erase everything** to clear the drawing with confirmation. Both can be undone. Use **Size** to change brush or eraser thickness. **Canvas color** offers white and black, preserves your drawing, and is remembered on this device. Saved PNGs include the selected background.
 
@@ -48,7 +48,7 @@ Local previews on `localhost` or `127.0.0.1` load current files on refresh while
 
    Open **http://localhost:8000** on the Windows machine. If `py` isn't available, you can use a VS Code extension like Live Server, or run `npx serve .` if you have Node.js. The app itself has no dependencies.
 
-4. Draw with the mouse, test each brush, undo/redo, clear, and Save.
+4. Draw with the mouse, test each brush, undo/redo, clear, and hold Just draw. for 1.5 seconds to open the save preview.
 
 ### Automated tests
 
@@ -86,7 +86,7 @@ Service workers cache all app files when first opened from HTTPS. After installa
 
 ### Save drawings on iPhone
 
-Tap **Save** to see the image preview. Choose **Share image** (when supported) and select **Save Image** / **Save to Photos** from the iOS share sheet; alternatively, press and hold the preview and save it, or use **Download PNG**. Browser and iOS versions vary. The app does not transmit the image to a server; sharing to another app is always your own choice.
+Press and hold **Just draw.** in the header for 1.5 seconds to see the image preview. A normal tap does nothing. Tap **Back to drawing** or outside the preview to return. Choose **Share image** (when supported) and select **Save Image** / **Save to Photos** from the iOS share sheet; alternatively, press and hold the preview and save it. Browser and iOS versions vary. The app does not transmit the image to a server; sharing to another app is always your own choice.
 
 ## Data & privacy
 
