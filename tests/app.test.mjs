@@ -47,8 +47,8 @@ let instance = 0;
 async function loadApp(saved, background) {
   const ids = ['drawing-surface','art-canvas','active-canvas','brush-list','color-list','brush-size',
     'clear-modal','save-modal','save-preview','toast','undo-btn','redo-btn','clear-btn',
-    'save-btn','brush-name','size-preview','empty-hint','cancel-clear','confirm-clear',
-    'close-save','download-save','share-save','tool-panel','brush-tool-icon','color-indicator',
+    'save-trigger','brush-name','size-preview','empty-hint','cancel-clear','confirm-clear',
+    'close-save','share-save','tool-panel','brush-tool-icon','color-indicator',
     'size-value','eraser-btn','canvas-white','canvas-black','theme-color',
     ...['brush','size','color','eraser','canvas'].flatMap(tool => [`${tool}-toggle`, `${tool}-panel`])];
   const elements = new Map(ids.map(id => [id, new FakeElement()]));
@@ -110,10 +110,27 @@ test('drawing, undo, redo, and undoing a clear works end-to-end without a server
   assert.equal(read().length, 1);
   get('redo-btn').click();
   assert.equal(read().length, 0);
-  get('save-btn').click();
+  const trigger = get('save-trigger');
+  const press = { pointerId: 1, button: 0, clientX: 10, clientY: 10 };
+  trigger.fire('pointerdown', press);
+  trigger.fire('pointerup', press);
+  trigger.fire('click', { detail: 1 });
+  assert.equal(get('save-modal').hidden, true, 'ordinary tap does not open save');
+  trigger.fire('pointerdown', press);
+  trigger.fire('pointermove', { ...press, clientX: 50 });
+  await new Promise(resolve => setTimeout(resolve, 1550));
+  assert.equal(get('save-modal').hidden, true, 'drag cancels save');
+  trigger.fire('pointerdown', press);
+  await new Promise(resolve => setTimeout(resolve, 1550));
+  trigger.fire('pointerup', press);
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(get('save-modal').hidden, false, 'save dialog opens');
   assert(get('save-preview').src.startsWith('blob:'), 'an image blob is previewed');
+  get('save-modal').fire('click', { target: get('save-modal') });
+  assert.equal(get('save-modal').hidden, true, 'tapping outside closes preview');
+  trigger.fire('click', { detail: 0 });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(get('save-modal').hidden, false, 'keyboard activation works');
   get('close-save').click();
   assert.equal(get('save-modal').hidden, true);
 });
